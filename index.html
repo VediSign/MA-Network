@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MA Network</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;transition:all .3s ease}
+body{--bg:#0a0a0a;--text:#fff;--card:#111;--accent:#00ffff;
+     display:flex;flex-direction:column;align-items:center;min-height:100vh;
+     background:var(--bg);color:var(--text)}
+body.light{--bg:#f6f6f6;--text:#111;--card:#fff;--accent:#0077ff}
+header{width:100%;text-align:center;position:relative}
+header img{width:100%;max-height:280px;object-fit:cover}
+h1{margin-top:10px}
+.header-controls{position:absolute;top:10px;right:20px;display:flex;gap:10px;align-items:center;z-index:10}
+.toggle{cursor:pointer;padding:8px 16px;border:none;border-radius:20px;background:var(--accent);color:#000;font-weight:bold}
+#google_translate_element select{padding:6px 10px;border-radius:20px;border:none;font-weight:bold;cursor:pointer}
+.main{padding:20px;max-width:1200px;width:100%;display:flex;flex-direction:column;align-items:center}
+.video-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;width:100%}
+.video-card{background:var(--card);padding:10px;border-radius:15px;text-align:center;
+            box-shadow:0 0 10px rgba(0,0,0,.2)}
+.video-card iframe{width:100%;height:180px;border-radius:10px}
+.btns{margin-top:10px;display:flex;justify-content:center;gap:10px}
+button{padding:6px 12px;border:none;border-radius:10px;background:var(--accent);color:#000;font-weight:bold;cursor:pointer}
+button:hover{opacity:.8}
+form{background:var(--card);padding:20px;border-radius:15px;max-width:600px;width:100%;
+     box-shadow:0 0 10px rgba(0,0,0,.3);margin-top:30px}
+form h2{text-align:center;margin-bottom:10px;color:var(--accent)}
+input,textarea{width:100%;padding:10px;margin:8px 0;border:none;border-radius:10px}
+textarea{resize:none;height:120px}
+footer{text-align:center;margin:30px 0 10px;font-size:14px;opacity:.8}
+.sidebar{position:fixed;left:10px;top:50%;transform:translateY(-50%);
+         display:flex;flex-direction:column;gap:15px}
+.sidebar img{width:60px;height:60px;border-radius:50%;border:2px solid var(--accent);
+             cursor:pointer;transition:transform .3s}
+.sidebar img:hover{transform:scale(1.1)}
+.popup{position:fixed;top:0;left:0;width:100%;height:100%;
+       background:rgba(0,0,0,.8);display:none;justify-content:center;align-items:center;z-index:20}
+.popup-content{background:var(--card);padding:20px;border-radius:15px;max-width:800px;width:90%}
+.popup iframe{width:100%;height:400px;border-radius:10px}
+.close-btn{margin-top:10px;padding:6px 12px;background:var(--accent);border:none;border-radius:8px;cursor:pointer;color:#000}
+@media(max-width:700px){
+  header img{max-height:180px}
+  .video-card iframe{height:160px}
+  .header-controls{flex-direction:column;top:5px;right:5px}
+}
+</style>
+</head>
+<body>
+
+<!-- Sidebar logos -->
+<div class="sidebar">
+  <a href="https://youtube.com/@MrArhamPro" target="_blank"><img src="https://yt3.googleusercontent.com/DEH_NPScL_A5-E6bKnu5jNvOzBWZc9che-j0yVE17NBMbytbzEzP4vmo2KjKPRJy_RRMV0y3=s160-c-k-c0x00ffffff-no-rj" alt="Mr Arham Pro"></a>
+  <a href="https://youtube.com/@PROFAMILY-A12" target="_blank"><img src="https://yt3.googleusercontent.com/YnxtKptFmii6xQgB21BC6uZS6mvh5t9pK26ZpmsaOLHSJx47p2bwY3SvcbaIctBnewHIGmS8EQ=s160-c-k-c0x00ffffff-no-rj" alt="ProFamily"></a>
+  <a href="https://youtube.com/@ArhamsEditz" target="_blank"><img src="https://yt3.googleusercontent.com/ajEkgYEMG9wAVJM21WNJOTDN6X-qOr3LVUNAFiHX9TiQZDIHyldODLSa_pB116hMCdCn889wo6Y=s160-c-k-c0x00ffffff-no-rj" alt="Arhams Editz"></a>
+  <a href="https://youtube.com/@CreatureKingdomCK" target="_blank"><img src="https://yt3.googleusercontent.com/e9iTQDRGnwfV19It_BCa5ZEr3FgDSct0og6sz2uxdw4WCyJA5QnbeuFfmJ6bL_NcdlNSW_Zs=s160-c-k-c0x00ffffff-no-rj" alt="Creature Kingdom"></a>
+  <a href="https://youtube.com/@ArrowsYT1" target="_blank"><img src="https://yt3.googleusercontent.com/yLmLj_lDwZ5TsdBqdgoA2ShFi6NPHqH9QhuOvGTvcGmuVwgwMT67K7u8epkp0W0NgMaBKGTUJPw=s160-c-k-c0x00ffffff-no-rj" alt="Arrows YT1"></a>
+</div>
+
+<!-- Banner Image -->
+<header>
+  <img src="banner.png" alt="Banner" alt="Banner Image" Height="40%" Width=""100%"/>
+  <div class="header-controls">
+    <div id="google_translate_element"></div>
+    <button class="toggle" onclick="toggleMode()">🌙</button>
+  </div>
+  <h1>MA Network</h1>
+</header>
+
+<div class="main">
+  <div class="video-grid">
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/R8qJoIKeN2Q" allowfullscreen></iframe>
+      <div class="btns">
+        <button onclick="openPopup('https://www.youtube.com/embed/R8qJoIKeN2Q')">View</button>
+        <button onclick="window.open('https://youtu.be/R8qJoIKeN2Q')">Download</button>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/AQk8LsqiCDs" allowfullscreen></iframe>
+      <div class="btns">
+        <button onclick="openPopup('https://www.youtube.com/embed/AQk8LsqiCDs')">View</button>
+        <button onclick="window.open('https://youtu.be/AQk8LsqiCDs')">Download</button>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/sxlV3lA5XrM" allowfullscreen></iframe>
+      <div class="btns">
+        <button onclick="openPopup('https://www.youtube.com/embed/sxlV3lA5XrM')">View</button>
+        <button onclick="window.open('https://youtube.com/shorts/sxlV3lA5XrM')">Download</button>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/oWRHjzw6lT8" allowfullscreen></iframe>
+      <div class="btns">
+        <button onclick="openPopup('https://www.youtube.com/embed/oWRHjzw6lT8')">View</button>
+        <button onclick="window.open('https://youtube.com/shorts/oWRHjzw6lT8')">Download</button>
+      </div>
+    </div>
+
+    <div class="video-card">
+      <iframe src="https://www.youtube.com/embed/y0Ij2d_Kh8c" allowfullscreen></iframe>
+      <div class="btns">
+        <button onclick="openPopup('https://www.youtube.com/embed/y0Ij2d_Kh8c')">View</button>
+        <button onclick="window.open('https://youtu.be/y0Ij2d_Kh8c')">Download</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feedback Form -->
+  <form action="https://formspree.io/f/xyzyygeb" method="POST">
+    <h2>Send Feedback</h2>
+    <input type="text" name="name" placeholder="Your Name" required>
+    <input type="email" name="email" placeholder="Your Email" required>
+    <textarea name="message" placeholder="Your Feedback Message…" required></textarea>
+    <button type="submit">Send Feedback</button>
+  </form>
+</div>
+
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <iframe id="popupVideo" src="" allowfullscreen></iframe>
+    <button class="close-btn" onclick="closePopup()">Close</button>
+  </div>
+</div>
+
+<footer>
+  <p>Mr Arham Naveed © 2025 MA Network — All Rights Reserved.</p>
+</footer>
+
+<!-- Google-Translate widget -->
+<script>
+function googleTranslateElementInit(){
+  new google.translate.TranslateElement({
+    pageLanguage:'en',
+    includedLanguages:'en,ur,bn,hi,fa,de,fr,zh-CN,tr,ne,pa,sd,ps',
+    layout:google.translate.TranslateElement.InlineLayout.HORIZONTAL
+  },'google_translate_element');
+}
+</script>
+<script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script>
+function toggleMode(){document.body.classList.toggle('light')}
+function openPopup(link){document.getElementById('popupVideo').src=link;document.getElementById('popup').style.display='flex'}
+function closePopup(){document.getElementById('popupVideo').src='';document.getElementById('popup').style.display='none'}
+</script>
+</body>
+</html>
